@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://8y44nc0trjfl"]
+
+[ext_resource type="Script" uid="uid://bt7bxnkgx2max" path="res://Enemy.cs" id="1_7k104"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
+size = Vector2(32, 48)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1846580136]
+script = ExtResource("1_7k104")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1620671132]
+offset_left = -16.0
+offset_top = -24.0
+offset_right = 16.0
+offset_bottom = 24.0
+color = Color(0.6431373, 0.105882354, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1605739414]
+shape = SubResource("RectangleShape2D_u5ywf")
+
+[node name="VisionArea" type="Area2D" parent="." unique_id=1042530220]
+collision_layer = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="VisionArea" unique_id=1709543842]
+polygon = PackedVector2Array(0, -10, 180, -65, 180, 45)
+
+[node name="Polygon2D" type="Polygon2D" parent="VisionArea" unique_id=744189451]
+color = Color(1, 1, 0.26666668, 0.49803922)
+polygon = PackedVector2Array(0, -10, 180, -65, 180, 45)
+
+[node name="AlertLabel" type="Label" parent="." unique_id=966621121]
+visible = false
+offset_left = -40.0
+offset_top = -55.0
+offset_right = 131.0
+offset_bottom = -32.0
+text = "INVASOR DETECTADO!"
+
+[connection signal="body_entered" from="VisionArea" to="." method="_on_vision_area_body_entered"]
+[connection signal="body_exited" from="VisionArea" to="." method="_on_vision_area_body_exited"]

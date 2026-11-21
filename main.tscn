@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://x5ypxx0pccr1"]
+
+[ext_resource type="PackedScene" uid="uid://8khd1xxjrty1" path="res://player.tscn" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://8y44nc0trjfl" path="res://enemy.tscn" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://drxph3lfa7872" path="res://ground.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bseqhrnsfq6sx" path="res://platform.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bu628nppsx4h1" path="res://switch.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://bd4vnkksv0dov" path="res://laser.tscn" id="6_7mycd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
+size = Vector2(50, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xh4oq"]
+size = Vector2(20, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jasvf"]
+size = Vector2(20, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ktju"]
+size = Vector2(40, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6w1wk"]
+size = Vector2(20, 150)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_asn0e"]
+size = Vector2(20, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a8p4n"]
+size = Vector2(800, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cstwu"]
+size = Vector2(20, 30)
+
+[node name="Main" type="Node2D" unique_id=1882306924]
+
+[node name="Enemy" parent="." unique_id=1846580136 instance=ExtResource("1_h2yge")]
+position = Vector2(400, 456)
+
+[node name="Door" type="StaticBody2D" parent="." unique_id=1428741231]
+position = Vector2(10, 440)
+
+[node name="ColorRect" type="ColorRect" parent="Door" unique_id=1227659895]
+propagate_maximum_size = true
+offset_left = -25.0
+offset_top = -40.0
+offset_right = 25.0
+offset_bottom = 40.0
+color = Color(0.16716275, 0.29570302, 0.32987002, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=600410453]
+shape = SubResource("RectangleShape2D_u5ywf")
+disabled = true
+
+[node name="player" parent="." unique_id=2108777862 instance=ExtResource("1_0xm2m")]
+position = Vector2(10, 456)
+
+[node name="Ground" parent="." unique_id=1451966528 instance=ExtResource("2_h2yge")]
+position = Vector2(300, 500)
+scale = Vector2(0.857, 1)
+
+[node name="Platform" parent="." unique_id=239499696 instance=ExtResource("4_1bvp3")]
+position = Vector2(300, 410)
+
+[node name="Platform2" parent="." unique_id=1124628886 instance=ExtResource("4_1bvp3")]
+position = Vector2(480, 340)
+
+[node name="Platform3" parent="." unique_id=1302830672 instance=ExtResource("4_1bvp3")]
+position = Vector2(650, 270)
+
+[node name="Pipe" type="Node2D" parent="." unique_id=1914211808]
+position = Vector2(910, 270)
+
+[node name="LeftSide" type="ColorRect" parent="Pipe" unique_id=953689098]
+offset_left = -30.0
+offset_right = -10.0
+offset_bottom = 300.0
+color = Color(0.45490196, 0.44705883, 0.49803922, 1)
+
+[node name="RightSide" type="ColorRect" parent="Pipe" unique_id=1256431171]
+offset_left = 30.0
+offset_right = 50.0
+offset_bottom = 300.0
+color = Color(0.45490196, 0.44705883, 0.49803922, 1)
+
+[node name="TopSide" type="ColorRect" parent="Pipe" unique_id=1814521717]
+offset_left = -30.0
+offset_right = 50.0
+offset_bottom = 20.0
+color = Color(0.45490196, 0.44705883, 0.49803922, 1)
+
+[node name="PipeWall" type="StaticBody2D" parent="Pipe" unique_id=1987044738]
+
+[node name="LeftWall" type="CollisionShape2D" parent="Pipe/PipeWall" unique_id=1582996318]
+position = Vector2(-20, 100)
+shape = SubResource("RectangleShape2D_xh4oq")
+
+[node name="RightWall" type="CollisionShape2D" parent="Pipe/PipeWall" unique_id=2021957884]
+position = Vector2(40, 100)
+shape = SubResource("RectangleShape2D_jasvf")
+
+[node name="PipeArea" type="Area2D" parent="Pipe" unique_id=1498614868]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pipe/PipeArea" unique_id=522528233]
+position = Vector2(10, 100)
+shape = SubResource("RectangleShape2D_3ktju")
+
+[node name="LowerGround" parent="." unique_id=867162121 instance=ExtResource("2_h2yge")]
+position = Vector2(700, 820)
+
+[node name="LowerGroundExtension" parent="." unique_id=1033686950 instance=ExtResource("2_h2yge")]
+position = Vector2(1800, 820)
+
+[node name="SwitchRoom" type="Node2D" parent="." unique_id=1445472203]
+position = Vector2(100, 560)
+
+[node name="SwitchPlatform" parent="SwitchRoom" unique_id=332549235 instance=ExtResource("4_1bvp3")]
+position = Vector2(700, 170)
+scale = Vector2(0.75, 1)
+
+[node name="Switch" parent="SwitchRoom" unique_id=231231622 instance=ExtResource("5_lquwl")]
+position = Vector2(740, 100)
+
+[node name="LeftWall" type="ColorRect" parent="SwitchRoom" unique_id=736328191]
+offset_right = 20.0
+offset_bottom = 240.0
+color = Color(0.45490196, 0.44705883, 0.49803922, 1)
+
+[node name="RightWall" type="ColorRect" parent="SwitchRoom" unique_id=774601823]
+offset_left = 780.0
+offset_right = 800.0
+offset_bottom = 240.0
+color = Color(0.45490196, 0.44705883, 0.49803922, 1)
+
+[node name="Ceiling" type="ColorRect" parent="SwitchRoom" unique_id=1474588841]
+offset_right = 800.0
+offset_bottom = 20.0
+color = Color(0.45490196, 0.44705883, 0.49803922, 1)
+
+[node name="RoomCollisions" type="StaticBody2D" parent="SwitchRoom" unique_id=514078159]
+
+[node name="LeftWallCollision" type="CollisionShape2D" parent="SwitchRoom/RoomCollisions" unique_id=896280179]
+position = Vector2(10, 75)
+shape = SubResource("RectangleShape2D_6w1wk")
+
+[node name="RightWallCollision" type="CollisionShape2D" parent="SwitchRoom/RoomCollisions" unique_id=720139182]
+position = Vector2(780, 0)
+shape = SubResource("RectangleShape2D_asn0e")
+
+[node name="RightWallBottonCollision" type="CollisionShape2D" parent="SwitchRoom/RoomCollisions" unique_id=2133447496]
+position = Vector2(790, 225)
+shape = SubResource("RectangleShape2D_asn0e")
+
+[node name="CeilingCollision" type="CollisionShape2D" parent="SwitchRoom/RoomCollisions" unique_id=1798022817]
+position = Vector2(400, 10)
+shape = SubResource("RectangleShape2D_a8p4n")
+
+[node name="LeftWallBottomCollision" type="CollisionShape2D" parent="SwitchRoom/RoomCollisions" unique_id=2033408190]
+position = Vector2(10, 225)
+shape = SubResource("RectangleShape2D_cstwu")
+
+[node name="Enemy2" parent="SwitchRoom" unique_id=2107054490 instance=ExtResource("1_h2yge")]
+position = Vector2(130, 190)
+PatrolDistance = 120.0
+
+[node name="LeftWallBottom" type="ColorRect" parent="SwitchRoom" unique_id=1829322942]
+offset_top = 210.0
+offset_right = 20.0
+offset_bottom = 240.0
+
+[node name="Laser1" parent="SwitchRoom" unique_id=1478041681 instance=ExtResource("6_7mycd")]
+position = Vector2(350, 0)
+
+[node name="Laser2" parent="SwitchRoom" unique_id=1019395847 instance=ExtResource("6_7mycd")]
+position = Vector2(430, 0)
+
+[connection signal="body_entered" from="Pipe/PipeArea" to="player" method="_on_pipe_area_body_entered"]

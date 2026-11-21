@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bu628nppsx4h1"]
+
+[ext_resource type="Script" uid="uid://boxi8ro2evrrd" path="res://Switch.cs" id="1_it01i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
+size = Vector2(100, 80)
+
+[node name="Switch" type="Node2D" unique_id=231231622]
+script = ExtResource("1_it01i")
+
+[node name="SwitchVisual" type="ColorRect" parent="." unique_id=287899804]
+offset_left = -15.0
+offset_top = -20.0
+offset_right = 15.0
+offset_bottom = 20.0
+color = Color(0.0627451, 0.9019608, 0, 1)
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1295048007]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1905951124]
+shape = SubResource("RectangleShape2D_u5ywf")
+
+[connection signal="body_entered" from="InteractionArea" to="." method="_on_interaction_area_body_entered"]
+[connection signal="body_exited" from="InteractionArea" to="." method="_on_interaction_area_body_exited"]

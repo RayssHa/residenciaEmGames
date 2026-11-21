@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bd4vnkksv0dov"]
+
+[ext_resource type="Script" uid="uid://bibl2e0b8tkj3" path="res://Laser.cs" id="1_fn5yt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
+size = Vector2(10, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cstwu"]
+size = Vector2(10, 240)
+
+[node name="Laser" type="Area2D" unique_id=1478041681]
+collision_layer = 0
+script = ExtResource("1_fn5yt")
+
+[node name="LaserVisual" type="ColorRect" parent="." unique_id=1008867406]
+offset_left = -5.0
+offset_right = 5.0
+offset_bottom = 240.0
+color = Color(0.69803923, 0.08235294, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1649001023]
+position = Vector2(0, 120)
+shape = SubResource("RectangleShape2D_u5ywf")
+
+[node name="Blocker" type="StaticBody2D" parent="." unique_id=690499853]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocker" unique_id=387555157]
+position = Vector2(0, 120)
+shape = SubResource("RectangleShape2D_cstwu")
