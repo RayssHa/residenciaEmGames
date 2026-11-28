@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c6n2l72sjvyg2"]
+
+[ext_resource type="Script" uid="uid://dp8sgkxdmficj" path="res://Knife.cs" id="1_mawn3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
+size = Vector2(24, 6)
+
+[node name="knife" type="Area2D" unique_id=689259037]
+script = ExtResource("1_mawn3")
+
+[node name="KnifeVisual" type="ColorRect" parent="." unique_id=858681444]
+offset_left = -12.0
+offset_top = -3.0
+offset_right = 12.0
+offset_bottom = 4.0
+color = Color(0.50879997, 0.53, 0.52328664, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=665727612]
+shape = SubResource("RectangleShape2D_u5ywf")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

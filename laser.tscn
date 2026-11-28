@@ -16,14 +16,16 @@ script = ExtResource("1_fn5yt")
 offset_left = -5.0
 offset_right = 5.0
 offset_bottom = 240.0
-color = Color(0.69803923, 0.08235294, 0, 1)
+color = Color(0.51, 0.0595, 0, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1649001023]
 position = Vector2(0, 120)
 shape = SubResource("RectangleShape2D_u5ywf")
+debug_color = Color(0.41, 0.11616665, 0, 0.827451)
 
 [node name="Blocker" type="StaticBody2D" parent="." unique_id=690499853]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Blocker" unique_id=387555157]
 position = Vector2(0, 120)
 shape = SubResource("RectangleShape2D_cstwu")
+debug_color = Color(0.7, 0.175, 0, 0.41960785)

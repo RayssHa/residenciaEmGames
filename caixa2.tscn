@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b1gmgsnqgor07"]
+
+[ext_resource type="Texture2D" uid="uid://cfshsdwvyim5n" path="res://Assets/Objetos/caixa2.png" id="1_mneb7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
+size = Vector2(32, 27)
+
+[node name="Caixa" type="StaticBody2D" unique_id=1858748411]
+collision_layer = 2
+
+[node name="CaixaSprite" type="Sprite2D" parent="." unique_id=1859706271]
+texture = ExtResource("1_mneb7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1533036421]
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_u5ywf")

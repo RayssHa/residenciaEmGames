@@ -8,15 +8,20 @@ public partial class Switch : Node2D
 
     private ColorRect switchVisual;
 
+    [Export]
+    public NodePath Laser1Path { get; set; }
+
+    [Export]
+    public NodePath Laser2Path { get; set; }
+
     private Laser laser1;
     private Laser laser2;
 
     public override void _Ready()
     {
         switchVisual = GetNode<ColorRect>("SwitchVisual");
-
-        laser1 = GetNode<Laser>("../Laser1");
-        laser2 = GetNode<Laser>("../Laser2");
+        laser1 = GetNode<Laser>(Laser1Path);
+        laser2 = GetNode<Laser>(Laser2Path);
     }
 
     public override void _Process(double delta)

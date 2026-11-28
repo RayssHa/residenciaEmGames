@@ -1,15 +1,17 @@
 [gd_scene format=3 uid="uid://8khd1xxjrty1"]
 
 [ext_resource type="Script" uid="uid://cyxs5jbmgsait" path="res://Player.cs" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://dynpwvtxx58io" path="res://Assets/Personagens/Protagonista1.png" id="2_onrkg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
-size = Vector2(32, 48)
+size = Vector2(30, 32)
 
 [node name="player" type="CharacterBody2D" unique_id=2108777862]
 collision_mask = 3
 script = ExtResource("1_4flbx")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2048909472]
+visible = false
 offset_left = -16.0
 offset_top = -24.0
 offset_right = 16.0
@@ -17,6 +19,18 @@ offset_bottom = 24.0
 color = Color(0.844707, 0.028977407, 0.8358924, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=618386458]
+position = Vector2(-1, 8)
 shape = SubResource("RectangleShape2D_u5ywf")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1039146571]
+limit_left = -180
+limit_top = 50
+limit_right = 930
+limit_bottom = 1080
+
+[node name="KnifeSpawn" type="Marker2D" parent="." unique_id=2035224163]
+position = Vector2(20, -5)
+
+[node name="PlayerSprite" type="Sprite2D" parent="." unique_id=2009591504]
+position = Vector2(0, 8.1)
+texture = ExtResource("2_onrkg")
