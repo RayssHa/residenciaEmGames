@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://8khd1xxjrty1"]
 
 [ext_resource type="Script" uid="uid://cyxs5jbmgsait" path="res://Player.cs" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://d0qmlbogoo8an" path="res://CameraController.cs" id="2_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://dynpwvtxx58io" path="res://Assets/Personagens/Protagonista1.png" id="2_onrkg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
@@ -27,6 +28,7 @@ limit_left = -180
 limit_top = 50
 limit_right = 930
 limit_bottom = 1080
+script = ExtResource("2_i3pqv")
 
 [node name="KnifeSpawn" type="Marker2D" parent="." unique_id=2035224163]
 position = Vector2(20, -5)
