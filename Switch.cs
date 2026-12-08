@@ -20,8 +20,14 @@ public partial class Switch : Node2D
     public override void _Ready()
     {
         switchVisual = GetNode<ColorRect>("SwitchVisual");
-        laser1 = GetNode<Laser>(Laser1Path);
-        laser2 = GetNode<Laser>(Laser2Path);
+        if (Laser1Path != null && !Laser1Path.IsEmpty)
+        {
+            laser1 = GetNodeOrNull<Laser>(Laser1Path);
+        }
+        if (Laser2Path != null && !Laser2Path.IsEmpty)
+        {
+            laser2 = GetNodeOrNull<Laser>(Laser2Path);
+        }
     }
 
     public override void _Process(double delta)
@@ -40,8 +46,8 @@ public partial class Switch : Node2D
 
         switchVisual.Color = Colors.LimeGreen;
 
-        laser1.Desativar();
-        laser2.Desativar();
+        laser1?.Desativar();
+        laser2?.Desativar();
 
         GD.Print("Interruptor ativado!");
     }

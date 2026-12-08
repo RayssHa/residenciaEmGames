@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://b1gmgsnqgor07" path="res://caixa2.tscn" id="13_w48qg"]
 [ext_resource type="PackedScene" uid="uid://c6o4pbq3tp42g" path="res://caixa3.tscn" id="14_vivmo"]
 [ext_resource type="AudioStream" uid="uid://bgup5mkfc6ocu" path="res://Assets/Audio/Musica_res_Games.ogg" id="14_w48qg"]
+[ext_resource type="PackedScene" path="res://door.tscn" id="15_door"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
 size = Vector2(50, 80)
@@ -515,5 +516,14 @@ position = Vector2(464, 680)
 stream = ExtResource("14_w48qg")
 volume_db = -8.0
 autoplay = true
+
+[node name="ExitDoor" parent="." instance=ExtResource("15_door")]
+position = Vector2(-80, 792)
+TargetScenePath = "res://room2.tscn"
+TargetSpawnPointName = "EntranceSpawn"
+PromptText = "[E] Sala 2"
+
+[node name="BottomLeftDoorSpawn" type="Marker2D" parent="."]
+position = Vector2(-80, 808)
 
 [connection signal="body_entered" from="Pipe/PipeArea" to="player" method="_on_pipe_area_body_entered"]

@@ -29,7 +29,24 @@ public partial class Player : CharacterBody2D
 		KnifeSpawn = GetNode<Marker2D>("KnifeSpawn");
 		playerSprite = GetNode<Sprite2D>("PlayerSprite");
 		knifeSpawnOffsetX = Mathf.Abs(KnifeSpawn.Position.X);
-	}	
+		CallDeferred(nameof(ApplySpawnPoint));
+	}
+
+	private void ApplySpawnPoint()
+	{
+		if (string.IsNullOrEmpty(Door.NextSpawnPoint))
+		{
+			return;
+		}
+
+		Node2D spawnNode = GetTree().CurrentScene?.FindChild(Door.NextSpawnPoint, true, false) as Node2D;
+		if (spawnNode != null)
+		{
+			GlobalPosition = spawnNode.GlobalPosition;
+		}
+
+		Door.NextSpawnPoint = null;
+	}
 
 	public override void _PhysicsProcess(double delta)
 	{
