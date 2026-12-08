@@ -6,6 +6,8 @@ public partial class Player : CharacterBody2D
 	[Export]
 	public PackedScene knifeScene { get; set; }
 	private Marker2D KnifeSpawn;
+	private Sprite2D playerSprite;
+	private float knifeSpawnOffsetX;
 
 	//velocidade horizontal
 	public const float Speed = 300.0f;
@@ -25,6 +27,8 @@ public partial class Player : CharacterBody2D
 	public override void _Ready()
 	{
 		KnifeSpawn = GetNode<Marker2D>("KnifeSpawn");
+		playerSprite = GetNode<Sprite2D>("PlayerSprite");
+		knifeSpawnOffsetX = Mathf.Abs(KnifeSpawn.Position.X);
 	}	
 
 	public override void _PhysicsProcess(double delta)
@@ -51,10 +55,14 @@ public partial class Player : CharacterBody2D
 		if (direction < 0)
 		{
 			isFacingLeft = true;
+			playerSprite.FlipH = true;
+			KnifeSpawn.Position = new Vector2(-knifeSpawnOffsetX, KnifeSpawn.Position.Y);
 		}
 		else if (direction > 0)
 		{
 			isFacingLeft = false;
+			playerSprite.FlipH = false;
+			KnifeSpawn.Position = new Vector2(knifeSpawnOffsetX, KnifeSpawn.Position.Y);
 		}
 
 		// Get the input direction and handle the movement/deceleration.
