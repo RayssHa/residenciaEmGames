@@ -3,6 +3,7 @@ using System;
 
 public partial class Switch : Node2D
 {
+    private AudioStreamPlayer somAlavanca;
     private bool playerNearby = false;
     private bool isActivated = false;
 
@@ -22,6 +23,9 @@ public partial class Switch : Node2D
         switchVisual = GetNode<ColorRect>("SwitchVisual");
         laser1 = GetNode<Laser>(Laser1Path);
         laser2 = GetNode<Laser>(Laser2Path);
+        somAlavanca = GetNode<AudioStreamPlayer>(
+            "somAlavanca"
+        );
     }
 
     public override void _Process(double delta)
@@ -39,6 +43,8 @@ public partial class Switch : Node2D
         isActivated = true;
 
         switchVisual.Color = Colors.LimeGreen;
+
+        somAlavanca.Play();
 
         laser1.Desativar();
         laser2.Desativar();

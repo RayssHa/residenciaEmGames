@@ -40,27 +40,19 @@ public partial class Knife : Area2D
 
     private void _on_body_entered(Node2D body)
     {
-        // Evitar que a faca atinja o próprio jogador
         if (body is Player)
-        {
             return;
-        }
 
-        // Verificar se a faca atingiu um inimigo
-        if (body is Enemy)
+        if (body is Enemy enemy)
         {
-            GD.Print("Inimigo atingido!");
+            GD.Print("Faca atingiu o inimigo!");
 
-            // Remover o inimigo da cena
-            body.QueueFree();
+            enemy.ReceberDano();
 
-            // Remover a faca da cena
             QueueFree();
-
             return;
         }
 
-        // Se atingir outro objeto, remover somente a faca
         GD.Print("A faca atingiu: " + body.Name);
         QueueFree();
     }

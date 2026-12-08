@@ -4,6 +4,8 @@ using System.Collections.Generic;
 
 public partial class Enemy : CharacterBody2D
 {
+	private AudioStreamPlayer somInimigoAtingido;
+    private bool foiAtingido = false;
 	
 	// Desenho do campo de visão
 	private Polygon2D visionVisual;
@@ -50,6 +52,12 @@ public partial class Enemy : CharacterBody2D
 		visionVisual = GetNode<Polygon2D>(
 			"VisionArea/VisionVisual"
 		);
+
+		somInimigoAtingido = GetNode<AudioStreamPlayer>(
+			"somInimigoAtingido"
+		);
+
+		somInimigoAtingido.Finished += AoTerminarSom;
     }
 	public override void _PhysicsProcess(double delta)
 	{
@@ -178,5 +186,32 @@ public partial class Enemy : CharacterBody2D
 
 		// Atualizar o polígono visual
 		visionVisual.Polygon = points.ToArray();
+	}
+
+	public void ReceberDano()
+	{
+		if (foiAtingido)
+			return;
+
+		foiAtingido = true;
+
+		SetPhysicsProcess(false);
+
+		GetNode<CollisionShape2D>(
+			"CollisionShape2D"
+		).SetDeferred("disabled", true);
+
+		GetNode<Area2D>(
+			"VisionArea"
+		).SetDeferred("monitoring", false);
+
+		somInimigoAtingido.Play();
+
+		GD.Print("Inimigo atingido!");
+	}
+
+	private void AoTerminarSom()
+	{
+		QueueFree();
 	}
 }

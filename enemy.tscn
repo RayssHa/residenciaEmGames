@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bt7bxnkgx2max" path="res://Enemy.cs" id="1_7k104"]
 [ext_resource type="Texture2D" uid="uid://d205iwchn1n6n" path="res://Assets/Personagens/Inimigo1.png" id="2_4gyqm"]
+[ext_resource type="AudioStream" uid="uid://be0y0igq8gq4g" path="res://Assets/Audio/inimigo atingido.ogg" id="3_qi2p4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
 size = Vector2(22, 31)
@@ -43,6 +44,9 @@ text = "INVASOR DETECTADO!"
 [node name="EnemySprite" type="Sprite2D" parent="." unique_id=1814049323]
 position = Vector2(0, 8.1)
 texture = ExtResource("2_4gyqm")
+
+[node name="somInimigoAtingido" type="AudioStreamPlayer" parent="." unique_id=1664652454]
+stream = ExtResource("3_qi2p4")
 
 [connection signal="body_entered" from="VisionArea" to="." method="_on_vision_area_body_entered"]
 [connection signal="body_exited" from="VisionArea" to="." method="_on_vision_area_body_exited"]

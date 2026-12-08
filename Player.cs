@@ -22,9 +22,16 @@ public partial class Player : CharacterBody2D
 
 	private bool isFacingLeft = false;	
 
+	private AudioStreamPlayer somPulo;
+    private AudioStreamPlayer somFaca;
+    private AudioStreamPlayer somPassos;
+
 	public override void _Ready()
 	{
 		KnifeSpawn = GetNode<Marker2D>("KnifeSpawn");
+		somPulo = GetNode<AudioStreamPlayer>("somPulo");
+		somFaca = GetNode<AudioStreamPlayer>("somFaca");
+		somPassos = GetNode<AudioStreamPlayer>("somPassos");
 	}	
 
 	public override void _PhysicsProcess(double delta)
@@ -46,6 +53,7 @@ public partial class Player : CharacterBody2D
 		if (Input.IsActionJustPressed("jump") && IsOnFloor())
 		{
 			    Velocity = new Vector2(Velocity.X,JumpVelocity);
+				somPulo.Play();
 		}
 
 		if (direction < 0)
@@ -64,6 +72,18 @@ public partial class Player : CharacterBody2D
 		Velocity = new Vector2(direction * Speed,Velocity.Y);
 		//movimenta o personagem considerando as colisões
 		MoveAndSlide();
+		if (IsOnFloor() && direction != 0){
+			if (!somPassos.Playing)
+			{
+				somPassos.Play();
+			}
+		}
+		else{
+			if (somPassos.Playing)
+			{
+				somPassos.Stop();
+			}
+		}
 
 		if (Input.IsActionJustPressed("throw_knife"))
 		{
@@ -95,6 +115,7 @@ public partial class Player : CharacterBody2D
 		}
 
 		Knife knife = knifeScene.Instantiate<Knife>();
+		somFaca.Play();
 
 		GetTree().CurrentScene.AddChild(knife);
 

@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://b1gmgsnqgor07" path="res://caixa2.tscn" id="13_w48qg"]
 [ext_resource type="PackedScene" uid="uid://c6o4pbq3tp42g" path="res://caixa3.tscn" id="14_vivmo"]
 [ext_resource type="AudioStream" uid="uid://bgup5mkfc6ocu" path="res://Assets/Audio/Musica_res_Games.ogg" id="14_w48qg"]
+[ext_resource type="Script" uid="uid://xuwy4msjegs8" path="res://MenuPrincipal.cs" id="15_vivmo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
 size = Vector2(50, 80)
@@ -515,5 +516,44 @@ position = Vector2(464, 680)
 stream = ExtResource("14_w48qg")
 volume_db = -8.0
 autoplay = true
+
+[node name="Interface" type="CanvasLayer" parent="." unique_id=1145061968]
+
+[node name="MenuPrincipal" type="Control" parent="Interface" unique_id=636028975]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_vivmo")
+
+[node name="Fundo" type="ColorRect" parent="Interface/MenuPrincipal" unique_id=582589225]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Titulo" type="Label" parent="Interface/MenuPrincipal" unique_id=78725929]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Bolshevik's Destruction"
+
+[node name="Botoes" type="VBoxContainer" parent="Interface/MenuPrincipal" unique_id=791461116]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BotaoIniciar" type="Button" parent="Interface/MenuPrincipal/Botoes" unique_id=641631902]
+layout_mode = 2
+text = "INICIAR"
+
+[node name="BotaoOpcoes" type="Button" parent="Interface/MenuPrincipal/Botoes" unique_id=1884838937]
+layout_mode = 2
+text = "OPÇÕES"
+
+[node name="BotaoSair" type="Button" parent="Interface/MenuPrincipal/Botoes" unique_id=2095272304]
+layout_mode = 2
+text = "SAIR"
 
 [connection signal="body_entered" from="Pipe/PipeArea" to="player" method="_on_pipe_area_body_entered"]

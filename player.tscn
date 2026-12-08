@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://cyxs5jbmgsait" path="res://Player.cs" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://d0qmlbogoo8an" path="res://CameraController.cs" id="2_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://dynpwvtxx58io" path="res://Assets/Personagens/Protagonista1.png" id="2_onrkg"]
+[ext_resource type="AudioStream" uid="uid://b7lyfj3m05wwe" path="res://pulo.ogg" id="4_2hs0m"]
+[ext_resource type="AudioStream" uid="uid://cbph5ywtw1i3i" path="res://Assets/Audio/faca arremessada.ogg" id="5_1jxqw"]
+[ext_resource type="AudioStream" uid="uid://2j0i3kokesd8" path="res://Assets/Audio/passos.ogg" id="6_dw050"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
 size = Vector2(30, 32)
@@ -36,3 +39,12 @@ position = Vector2(20, -5)
 [node name="PlayerSprite" type="Sprite2D" parent="." unique_id=2009591504]
 position = Vector2(0, 8.1)
 texture = ExtResource("2_onrkg")
+
+[node name="somPulo" type="AudioStreamPlayer" parent="." unique_id=2096521046]
+stream = ExtResource("4_2hs0m")
+
+[node name="somFaca" type="AudioStreamPlayer" parent="." unique_id=45255836]
+stream = ExtResource("5_1jxqw")
+
+[node name="somPassos" type="AudioStreamPlayer" parent="." unique_id=1894336370]
+stream = ExtResource("6_dw050")

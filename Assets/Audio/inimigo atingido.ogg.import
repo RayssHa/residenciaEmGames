@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://be0y0igq8gq4g"
+path="res://.godot/imported/inimigo atingido.ogg-e34691439127eaa027dd4a2988f60f9e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/inimigo atingido.ogg"
+dest_files=["res://.godot/imported/inimigo atingido.ogg-e34691439127eaa027dd4a2988f60f9e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
