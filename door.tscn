@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://Door.cs" id="1_door"]
+[ext_resource type="Texture2D" uid="uid://bb7hv38n4sdyq" path="res://Assets/Objetos/Porta.png" id="2_porta"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
 size = Vector2(76, 84)
@@ -10,28 +11,13 @@ collision_layer = 0
 collision_mask = 1
 script = ExtResource("1_door")
 
-[node name="DoorFrame" type="ColorRect" parent="."]
-offset_left = -28.0
-offset_top = -42.0
-offset_right = 28.0
-offset_bottom = 40.0
-color = Color(0.09, 0.14, 0.18, 1)
-
-[node name="DoorVisual" type="ColorRect" parent="."]
-offset_left = -22.0
-offset_top = -36.0
-offset_right = 22.0
-offset_bottom = 40.0
-color = Color(0.16716275, 0.29570302, 0.32987002, 1)
-
-[node name="DoorHandle" type="ColorRect" parent="."]
-offset_left = 10.0
-offset_top = 0.0
-offset_right = 16.0
-offset_bottom = 8.0
-color = Color(0.35, 0.85, 0.95, 1)
-
 [node name="DoorSprite" type="Sprite2D" parent="."]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, -4.8)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_porta")
+hframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -2)

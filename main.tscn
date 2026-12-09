@@ -1,4 +1,4 @@
-﻿[gd_scene format=4 uid="uid://x5ypxx0pccr1"]
+[gd_scene format=4 uid="uid://x5ypxx0pccr1"]
 
 [ext_resource type="PackedScene" uid="uid://8khd1xxjrty1" path="res://player.tscn" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://8y44nc0trjfl" path="res://enemy.tscn" id="1_h2yge"]
@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://c6o4pbq3tp42g" path="res://caixa3.tscn" id="14_vivmo"]
 [ext_resource type="AudioStream" uid="uid://bgup5mkfc6ocu" path="res://Assets/Audio/Musica_res_Games.ogg" id="14_w48qg"]
 [ext_resource type="PackedScene" path="res://door.tscn" id="15_door"]
+[ext_resource type="Texture2D" uid="uid://bb7hv38n4sdyq" path="res://Assets/Objetos/Porta.png" id="16_porta"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
 size = Vector2(50, 80)
@@ -152,13 +153,13 @@ position = Vector2(402, 456)
 [node name="Door" type="StaticBody2D" parent="." unique_id=1428741231]
 position = Vector2(10, 440)
 
-[node name="ColorRect" type="ColorRect" parent="Door" unique_id=1227659895]
-propagate_maximum_size = true
-offset_left = -25.0
-offset_top = -40.0
-offset_right = 25.0
-offset_bottom = 40.0
-color = Color(0.16716275, 0.29570302, 0.32987002, 1)
+[node name="DoorSprite" type="Sprite2D" parent="Door"]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, -4.8)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("16_porta")
+hframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=600410453]
 shape = SubResource("RectangleShape2D_u5ywf")

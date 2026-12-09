@@ -1,6 +1,19 @@
 [gd_scene format=3 uid="uid://bd4vnkksv0dov"]
 
 [ext_resource type="Script" uid="uid://bibl2e0b8tkj3" path="res://Laser.cs" id="1_fn5yt"]
+[ext_resource type="Texture2D" uid="uid://2ugkqvmln3so" path="res://Assets/Objetos/Lasers.png" id="2_laser_sprite"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_beam"]
+atlas = ExtResource("2_laser_sprite")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bottom"]
+atlas = ExtResource("2_laser_sprite")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_top"]
+atlas = ExtResource("2_laser_sprite")
+region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
 size = Vector2(10, 240)
@@ -12,11 +25,26 @@ size = Vector2(10, 240)
 collision_layer = 0
 script = ExtResource("1_fn5yt")
 
-[node name="LaserVisual" type="ColorRect" parent="." unique_id=1008867406]
-offset_left = -5.0
-offset_right = 5.0
-offset_bottom = 240.0
-color = Color(0.51, 0.0595, 0, 1)
+[node name="LaserVisual" type="Node2D" parent="." unique_id=1008867406]
+
+[node name="TopEmitter" type="Sprite2D" parent="LaserVisual"]
+texture_filter = 1
+position = Vector2(-16, 0)
+texture = SubResource("AtlasTexture_top")
+centered = false
+
+[node name="BeamMiddle" type="Sprite2D" parent="LaserVisual"]
+texture_filter = 1
+position = Vector2(-16, 32)
+scale = Vector2(1, 5.5)
+texture = SubResource("AtlasTexture_beam")
+centered = false
+
+[node name="BottomEmitter" type="Sprite2D" parent="LaserVisual"]
+texture_filter = 1
+position = Vector2(-16, 208)
+texture = SubResource("AtlasTexture_bottom")
+centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1649001023]
 position = Vector2(0, 120)

@@ -17,12 +17,19 @@ public partial class Door : Area2D
 	private bool playerNearby = false;
 	private bool isTransitioning = false;
 	private Label promptLabel;
+	private Sprite2D doorSprite;
 
 	public override void _Ready()
 	{
 		promptLabel = GetNode<Label>("PromptLabel");
 		promptLabel.Text = PromptText;
 		promptLabel.Visible = false;
+
+		doorSprite = GetNodeOrNull<Sprite2D>("DoorSprite");
+		if (doorSprite != null)
+		{
+			doorSprite.Frame = 0;
+		}
 
 		BodyEntered += OnBodyEntered;
 		BodyExited += OnBodyExited;
@@ -55,6 +62,10 @@ public partial class Door : Area2D
 		{
 			playerNearby = true;
 			promptLabel.Visible = true;
+			if (doorSprite != null)
+			{
+				doorSprite.Frame = 1;
+			}
 		}
 	}
 
@@ -64,6 +75,10 @@ public partial class Door : Area2D
 		{
 			playerNearby = false;
 			promptLabel.Visible = false;
+			if (doorSprite != null)
+			{
+				doorSprite.Frame = 0;
+			}
 		}
 	}
 }

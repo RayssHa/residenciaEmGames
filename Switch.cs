@@ -6,7 +6,7 @@ public partial class Switch : Node2D
     private bool playerNearby = false;
     private bool isActivated = false;
 
-    private ColorRect switchVisual;
+    private Sprite2D switchSprite;
 
     [Export]
     public NodePath Laser1Path { get; set; }
@@ -20,7 +20,8 @@ public partial class Switch : Node2D
 
     public override void _Ready()
     {
-        switchVisual = GetNode<ColorRect>("SwitchVisual");
+        switchSprite = GetNode<Sprite2D>("SwitchSprite");
+        switchSprite.Frame = 0;
         if (Laser1Path != null && !Laser1Path.IsEmpty)
         {
             laser1 = GetNodeOrNull<Laser>(Laser1Path);
@@ -46,7 +47,7 @@ public partial class Switch : Node2D
     {
         isActivated = true;
 
-        switchVisual.Color = Colors.LimeGreen;
+        switchSprite.Frame = 1;
 
         laser1?.Desativar();
         laser2?.Desativar();
