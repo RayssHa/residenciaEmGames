@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://c6o4pbq3tp42g" path="res://caixa3.tscn" id="14_vivmo"]
 [ext_resource type="AudioStream" uid="uid://bgup5mkfc6ocu" path="res://Assets/Audio/Musica_res_Games.ogg" id="14_w48qg"]
 [ext_resource type="Script" uid="uid://xuwy4msjegs8" path="res://MenuPrincipal.cs" id="15_vivmo"]
+[ext_resource type="Script" uid="uid://djs4xkj0vp3co" path="res://MenuPausa.cs" id="16_2cqfq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
 size = Vector2(50, 80)
@@ -574,6 +575,75 @@ layout_mode = 2
 text = "OPÇÕES"
 
 [node name="BotaoSair" type="Button" parent="Interface/MenuPrincipal/PainelCentral/Organizacao/Botoes" unique_id=302798675]
+custom_minimum_size = Vector2(180, 45)
+layout_mode = 2
+text = "SAIR"
+
+[node name="MenuPausa" type="Control" parent="Interface" unique_id=1471880387]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("16_2cqfq")
+
+[node name="FundoPausa" type="ColorRect" parent="Interface/MenuPausa" unique_id=777188233]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.13, 0.13, 0.13, 1)
+
+[node name="OrganizacaoPausa" type="PanelContainer" parent="Interface/MenuPausa/FundoPausa" unique_id=1571478840]
+custom_minimum_size = Vector2(420, 350)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -175.0
+offset_right = 210.0
+offset_bottom = 175.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Organizacao" type="VBoxContainer" parent="Interface/MenuPausa/FundoPausa/OrganizacaoPausa" unique_id=1590078308]
+layout_mode = 2
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="TituloPausa" type="Label" parent="Interface/MenuPausa/FundoPausa/OrganizacaoPausa/Organizacao" unique_id=1451081290]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Jogo Pausado"
+horizontal_alignment = 1
+
+[node name="BotoesPausa" type="VBoxContainer" parent="Interface/MenuPausa/FundoPausa/OrganizacaoPausa/Organizacao" unique_id=141995582]
+layout_mode = 2
+
+[node name="BotaoContinuar" type="Button" parent="Interface/MenuPausa/FundoPausa/OrganizacaoPausa/Organizacao/BotoesPausa" unique_id=964181106]
+custom_minimum_size = Vector2(180, 45)
+layout_mode = 2
+text = "CONTINUAR"
+
+[node name="BotaoReiniciar" type="Button" parent="Interface/MenuPausa/FundoPausa/OrganizacaoPausa/Organizacao/BotoesPausa" unique_id=781792688]
+custom_minimum_size = Vector2(180, 45)
+layout_mode = 2
+text = "REINICIAR"
+
+[node name="BotaoSair" type="Button" parent="Interface/MenuPausa/FundoPausa/OrganizacaoPausa/Organizacao/BotoesPausa" unique_id=1599920362]
 custom_minimum_size = Vector2(180, 45)
 layout_mode = 2
 text = "SAIR"
