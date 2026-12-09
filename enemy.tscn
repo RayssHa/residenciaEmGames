@@ -3,9 +3,51 @@
 [ext_resource type="Script" uid="uid://bt7bxnkgx2max" path="res://Enemy.cs" id="1_7k104"]
 [ext_resource type="Texture2D" uid="uid://d205iwchn1n6n" path="res://Assets/Personagens/Inimigo1.png" id="2_4gyqm"]
 [ext_resource type="AudioStream" uid="uid://be0y0igq8gq4g" path="res://Assets/Audio/inimigo atingido.ogg" id="3_qi2p4"]
+[ext_resource type="Texture2D" uid="uid://cvii50anw0cig" path="res://Assets/Personagens/SpritesBD/Inimigo1Andando.png" id="4_iifgy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
 size = Vector2(22, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epg4t"]
+atlas = ExtResource("4_iifgy")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3yqyl"]
+atlas = ExtResource("4_iifgy")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wujgv"]
+atlas = ExtResource("4_iifgy")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hb8ge"]
+atlas = ExtResource("4_iifgy")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u5ywf"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epg4t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3yqyl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wujgv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hb8ge")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}]
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1846580136]
 script = ExtResource("1_7k104")
@@ -42,11 +84,18 @@ offset_bottom = -32.0
 text = "INVASOR DETECTADO!"
 
 [node name="EnemySprite" type="Sprite2D" parent="." unique_id=1814049323]
+visible = false
 position = Vector2(0, 8.1)
 texture = ExtResource("2_4gyqm")
 
 [node name="somInimigoAtingido" type="AudioStreamPlayer" parent="." unique_id=1664652454]
 stream = ExtResource("3_qi2p4")
+
+[node name="EnemyAnimation" type="AnimatedSprite2D" parent="." unique_id=1076490273]
+position = Vector2(0, 8)
+sprite_frames = SubResource("SpriteFrames_u5ywf")
+animation = &"walk"
+frame_progress = 0.7381114
 
 [connection signal="body_entered" from="VisionArea" to="." method="_on_vision_area_body_entered"]
 [connection signal="body_exited" from="VisionArea" to="." method="_on_vision_area_body_exited"]

@@ -21,6 +21,8 @@ public partial class Enemy : CharacterBody2D
 	//velocidade horizontal do inimigo
 	public const float Speed = 80.0f;
 
+	private AnimatedSprite2D enemyAnimation;
+
 	//distância horizontal do inimigo,meio que a distância que o inimigo vai patrulhar
 	[Export]
 	public float PatrolDistance { get; set; } = 100.0f;
@@ -58,6 +60,9 @@ public partial class Enemy : CharacterBody2D
 		);
 
 		somInimigoAtingido.Finished += AoTerminarSom;
+
+		enemyAnimation = GetNode<AnimatedSprite2D>("EnemyAnimation");
+		enemyAnimation.Play("default");
     }
 	public override void _PhysicsProcess(double delta)
 	{
@@ -86,11 +91,24 @@ public partial class Enemy : CharacterBody2D
         Velocity = new Vector2(direction * Speed,Velocity.Y);
 		
 		MoveAndSlide();
-		UpdateVisionVisual();
-		if (IsOnWall())
+		// Atualiza a animação conforme o movimento
+		if (Mathf.Abs(Velocity.X) > 0.1f)
 		{
-			direction = GetWallNormal().X > 0 ? 1 : -1;
+			if (enemyAnimation.Animation != "walk")
+			{
+				enemyAnimation.Play("walk");
+			}
 		}
+		else
+		{
+			if (enemyAnimation.Animation != "default")
+			{
+				enemyAnimation.Play("default");
+			}
+		}
+
+		// Inverte o sprite conforme a direção da patrulha
+		enemyAnimation.FlipH = direction < 0;
 	}
 	//Metodo para inimigo Detectando o player
 	private void _on_vision_area_body_entered(Node2D body)

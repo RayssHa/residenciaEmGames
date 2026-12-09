@@ -1,137 +1,202 @@
+
 using Godot;
-using System;
 
 public partial class Player : CharacterBody2D
 {
-	[Export]
-	public PackedScene knifeScene { get; set; }
-	private Marker2D KnifeSpawn;
+    [Export]
+    public PackedScene knifeScene { get; set; }
 
-	//velocidade horizontal
-	public const float Speed = 300.0f;
-	//forca do pulo--verificar com a equipe se está ok
-	public const float JumpVelocity = -400.0f;
-	//Movimenyto do player no pipe
-	private bool isDescendingPipe = false;
-	private const float PipeSpeed = 250.0f;
+    private Marker2D KnifeSpawn;
+
+    // Referência à animação do personagem
+    private AnimatedSprite2D playerAnimation;
+
+    // Velocidade horizontal
+    public const float Speed = 300.0f;
+
+    // Força do pulo
+    public const float JumpVelocity = -400.0f;
+
+    // Movimento do player no pipe
+    private bool isDescendingPipe = false;
+    private const float PipeSpeed = 250.0f;
 
     // Gravidade do projeto
     private float gravity = ProjectSettings
         .GetSetting("physics/2d/default_gravity")
         .AsSingle();
 
-	private bool isFacingLeft = false;	
+    private bool isFacingLeft = false;
 
-	private AudioStreamPlayer somPulo;
+    // Sons
+    private AudioStreamPlayer somPulo;
     private AudioStreamPlayer somFaca;
     private AudioStreamPlayer somPassos;
 
-	public override void _Ready()
+    public override void _Ready()
+    {
+        KnifeSpawn = GetNode<Marker2D>("KnifeSpawn");
+
+        playerAnimation = GetNode<AnimatedSprite2D>(
+            "PlayerAnimation"
+        );
+
+        somPulo = GetNode<AudioStreamPlayer>("somPulo");
+        somFaca = GetNode<AudioStreamPlayer>("somFaca");
+        somPassos = GetNode<AudioStreamPlayer>("somPassos");
+
+		playerAnimation = GetNode<AnimatedSprite2D>("PlayerAnimation");
+
+        // Começa com o personagem parado.
+        playerAnimation.Stop();
+        playerAnimation.Frame = 0;
+    }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        float direction = Input.GetAxis(
+            "move_left",
+            "move_right"
+        );
+
+        // Aplicação da gravidade.
+        if (!IsOnFloor())
+        {
+            Velocity = new Vector2(
+                Velocity.X,
+                Velocity.Y + gravity * (float)delta
+            );
+        }
+
+        // Pulo.
+        if (Input.IsActionJustPressed("jump") && IsOnFloor())
+        {
+            Velocity = new Vector2(
+                Velocity.X,
+                JumpVelocity
+            );
+
+            somPulo.Play();
+        }
+
+        // Descendo pelo cano.
+        if (isDescendingPipe)
+        {
+            Velocity = new Vector2(
+                Velocity.X,
+                PipeSpeed
+            );
+        }
+
+        // Identifica a direção do personagem.
+        if (direction < 0)
+        {
+            isFacingLeft = true;
+        }
+        else if (direction > 0)
+        {
+            isFacingLeft = false;
+        }
+
+        // Movimento horizontal.
+        Velocity = new Vector2(
+            direction * Speed,
+            Velocity.Y
+        );
+
+        // Movimenta o personagem considerando as colisões.
+        MoveAndSlide();
+
+        // Atualiza a animação.
+        AtualizarAnimacao(direction);
+
+        // Controle do som dos passos.
+        if (IsOnFloor() && Mathf.Abs(direction) > 0.01f)
+        {
+            if (!somPassos.Playing)
+            {
+                somPassos.Play();
+            }
+        }
+        else
+        {
+            if (somPassos.Playing)
+            {
+                somPassos.Stop();
+            }
+        }
+
+        // Lançamento da faca.
+        if (Input.IsActionJustPressed("throw_knife"))
+        {
+            ThrowKnife();
+        }
+
+        // Final da descida pelo cano.
+        if (isDescendingPipe && IsOnFloor())
+        {
+            isDescendingPipe = false;
+
+            GD.Print("Jogador terminou a descida!");
+        }
+    }
+
+
+	private void AtualizarAnimacao(float direction)
 	{
-		KnifeSpawn = GetNode<Marker2D>("KnifeSpawn");
-		somPulo = GetNode<AudioStreamPlayer>("somPulo");
-		somFaca = GetNode<AudioStreamPlayer>("somFaca");
-		somPassos = GetNode<AudioStreamPlayer>("somPassos");
-	}	
-
-	public override void _PhysicsProcess(double delta)
-	{
-		float direction = Input.GetAxis("move_left", "move_right");
-
-		if(isDescendingPipe){
-			
-			Velocity = new Vector2(Velocity.X, 100.0f);
-		}
-
-		// Add the gravity.
 		if (!IsOnFloor())
 		{
-			Velocity = new Vector2(Velocity.X, Velocity.Y + gravity * (float)delta);
+			playerAnimation.Play("jump");
 		}
-
-		// Handle Jump.Executa pulo quando estiver no chão
-		if (Input.IsActionJustPressed("jump") && IsOnFloor())
+		else if (direction != 0)
 		{
-			    Velocity = new Vector2(Velocity.X,JumpVelocity);
-				somPulo.Play();
+			playerAnimation.Play("walk");
+		}
+		else
+		{
+			playerAnimation.Play("default");
 		}
 
+		// Inverte o personagem conforme a direção
 		if (direction < 0)
 		{
-			isFacingLeft = true;
+			playerAnimation.FlipH = true;
 		}
 		else if (direction > 0)
 		{
-			isFacingLeft = false;
-		}
-
-		// Get the input direction and handle the movement/deceleration.
-		// As good practice, you should replace UI actions with custom gameplay actions.
-		//Captura os movimentos horizontal
-		
-		Velocity = new Vector2(direction * Speed,Velocity.Y);
-		//movimenta o personagem considerando as colisões
-		MoveAndSlide();
-		if (IsOnFloor() && direction != 0){
-			if (!somPassos.Playing)
-			{
-				somPassos.Play();
-			}
-		}
-		else{
-			if (somPassos.Playing)
-			{
-				somPassos.Stop();
-			}
-		}
-
-		if (Input.IsActionJustPressed("throw_knife"))
-		{
-			ThrowKnife();
-		}
-		
-		if (isDescendingPipe && IsOnFloor())
-		{
-			isDescendingPipe = false;
-			GD.Print("Jogador terminou a descida!");
+			playerAnimation.FlipH = false;
 		}
 	}
+    private void _on_pipe_area_body_entered(Node2D body)
+    {
+        if (body is Player)
+        {
+            isDescendingPipe = true;
 
-	private void _on_pipe_area_body_entered(Node2D body)
-	{
-		if (body is Player)
-		{
-			isDescendingPipe = true;
-			GD.Print("Jogador entrou no cano!");
-		}
-	}
+            GD.Print("Jogador entrou no cano!");
+        }
+    }
 
-	private void ThrowKnife()
-	{
-		if (knifeScene == null)
-		{
-			GD.Print("Cena da faca não foi configurada!");
-			return;
-		}
+    private void ThrowKnife()
+    {
+        if (knifeScene == null)
+        {
+            GD.Print("Cena da faca não foi configurada!");
+            return;
+        }
 
-		Knife knife = knifeScene.Instantiate<Knife>();
-		somFaca.Play();
+        Knife knife = knifeScene.Instantiate<Knife>();
 
-		GetTree().CurrentScene.AddChild(knife);
+        somFaca.Play();
 
-		knife.GlobalPosition = KnifeSpawn.GlobalPosition;
+        GetTree().CurrentScene.AddChild(knife);
 
-		float direction = 1;
+        knife.GlobalPosition = KnifeSpawn.GlobalPosition;
 
-		if (isFacingLeft)
-		{
-			direction = -1;
-		}
+        float direction = isFacingLeft ? -1 : 1;
 
-		knife.SetDirection(direction);
+        knife.SetDirection(direction);
 
-		GD.Print("Faca lançada!");
-	}
-
-	
+        GD.Print("Faca lançada!");
+    }
 }
