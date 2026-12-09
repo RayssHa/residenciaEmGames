@@ -24,6 +24,10 @@ window/stretch/aspect="expand"
 
 project/assembly_name="ProjetoResidenciaGames"
 
+[editor]
+
+movie_writer/movie_file="C:/Users/eriky/OneDrive/Documentos/RESIDENCIA EM JOGOS/video.avi"
+
 [input]
 
 move_left={

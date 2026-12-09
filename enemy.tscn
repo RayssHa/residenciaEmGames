@@ -1,10 +1,140 @@
 [gd_scene format=3 uid="uid://8y44nc0trjfl"]
 
 [ext_resource type="Script" uid="uid://bt7bxnkgx2max" path="res://Enemy.cs" id="1_7k104"]
-[ext_resource type="Texture2D" uid="uid://d205iwchn1n6n" path="res://Assets/Personagens/Inimigo1.png" id="2_4gyqm"]
+[ext_resource type="Texture2D" uid="uid://d205iwchn1n6n" path="res://Assets/Personagens/Inimigo1.png" id="2_i1_idle"]
+[ext_resource type="Texture2D" uid="uid://bsavuckapivse" path="res://Assets/Personagens/Inimigo1Andando.png" id="3_i1_walk"]
+[ext_resource type="Texture2D" uid="uid://clu3pvjd3r7d" path="res://Assets/Personagens/Inimigo2.png" id="4_i2_idle"]
+[ext_resource type="Texture2D" uid="uid://nnq7ha50ijfk" path="res://Assets/Personagens/Inimigo2Andando.png" id="5_i2_walk"]
+[ext_resource type="Texture2D" uid="uid://cvd2ab283x2y" path="res://Assets/Personagens/Inimigo3.png" id="6_i3_idle"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
 size = Vector2(22, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1_idle_0"]
+atlas = ExtResource("2_i1_idle")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1_idle_1"]
+atlas = ExtResource("2_i1_idle")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1_walk_0"]
+atlas = ExtResource("3_i1_walk")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1_walk_1"]
+atlas = ExtResource("3_i1_walk")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1_walk_2"]
+atlas = ExtResource("3_i1_walk")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1_walk_3"]
+atlas = ExtResource("3_i1_walk")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i2_idle_0"]
+atlas = ExtResource("4_i2_idle")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i2_idle_1"]
+atlas = ExtResource("4_i2_idle")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i2_walk_0"]
+atlas = ExtResource("5_i2_walk")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i2_walk_1"]
+atlas = ExtResource("5_i2_walk")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i2_walk_2"]
+atlas = ExtResource("5_i2_walk")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i2_walk_3"]
+atlas = ExtResource("5_i2_walk")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3_idle_0"]
+atlas = ExtResource("6_i3_idle")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3_idle_1"]
+atlas = ExtResource("6_i3_idle")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_enemy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1_idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1_idle_1")
+}],
+"loop": true,
+"name": &"inimigo1_idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1_walk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1_walk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1_walk_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1_walk_3")
+}],
+"loop": true,
+"name": &"inimigo1_walk",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i2_idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i2_idle_1")
+}],
+"loop": true,
+"name": &"inimigo2_idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i2_walk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i2_walk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i2_walk_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i2_walk_3")
+}],
+"loop": true,
+"name": &"inimigo2_walk",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3_idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3_idle_1")
+}],
+"loop": true,
+"name": &"inimigo3_idle",
+"speed": 4.0
+}]
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1846580136]
 script = ExtResource("1_7k104")
@@ -40,9 +170,12 @@ offset_right = 131.0
 offset_bottom = -32.0
 text = "INVASOR DETECTADO!"
 
-[node name="EnemySprite" type="Sprite2D" parent="." unique_id=1814049323]
+[node name="EnemySprite" type="AnimatedSprite2D" parent="." unique_id=1814049323]
+texture_filter = 1
 position = Vector2(0, 8.1)
-texture = ExtResource("2_4gyqm")
+sprite_frames = SubResource("SpriteFrames_enemy")
+animation = &"inimigo1_idle"
+autoplay = "inimigo1_idle"
 
 [connection signal="body_entered" from="VisionArea" to="." method="_on_vision_area_body_entered"]
 [connection signal="body_exited" from="VisionArea" to="." method="_on_vision_area_body_exited"]

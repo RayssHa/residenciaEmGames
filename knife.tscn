@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://c6n2l72sjvyg2"]
 
 [ext_resource type="Script" uid="uid://dp8sgkxdmficj" path="res://Knife.cs" id="1_mawn3"]
+[ext_resource type="AudioStream" uid="uid://be0y0igq8gq4g" path="res://Assets/Audio/inimigo atingido.ogg" id="2_hit"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
 size = Vector2(24, 6)
 
 [node name="knife" type="Area2D" unique_id=689259037]
 script = ExtResource("1_mawn3")
+EnemyHitSound = ExtResource("2_hit")
 
 [node name="KnifeVisual" type="ColorRect" parent="." unique_id=858681444]
 offset_left = -12.0

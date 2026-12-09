@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bu628nppsx4h1"]
 
 [ext_resource type="Script" uid="uid://boxi8ro2evrrd" path="res://Switch.cs" id="1_it01i"]
+[ext_resource type="AudioStream" uid="uid://xlkidrdlu58" path="res://Assets/Audio/alavanca.ogg" id="2_alavanca"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
 size = Vector2(100, 80)
@@ -20,6 +21,10 @@ collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1905951124]
 shape = SubResource("RectangleShape2D_u5ywf")
+
+[node name="sfx_alavanca" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_alavanca")
+volume_db = -12.0
 
 [connection signal="body_entered" from="InteractionArea" to="." method="_on_interaction_area_body_entered"]
 [connection signal="body_exited" from="InteractionArea" to="." method="_on_interaction_area_body_exited"]

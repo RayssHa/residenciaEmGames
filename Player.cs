@@ -6,8 +6,11 @@ public partial class Player : CharacterBody2D
 	[Export]
 	public PackedScene knifeScene { get; set; }
 	private Marker2D KnifeSpawn;
-	private Sprite2D playerSprite;
+	private AnimatedSprite2D playerSprite;
 	private float knifeSpawnOffsetX;
+	private AudioStreamPlayer sfxPulo;
+	private AudioStreamPlayer sfxPassos;
+	private AudioStreamPlayer sfxFaca;
 
 	//velocidade horizontal
 	public const float Speed = 300.0f;
@@ -17,18 +20,22 @@ public partial class Player : CharacterBody2D
 	private bool isDescendingPipe = false;
 	private const float PipeSpeed = 250.0f;
 
-    // Gravidade do projeto
-    private float gravity = ProjectSettings
-        .GetSetting("physics/2d/default_gravity")
-        .AsSingle();
+	// Gravidade do projeto
+	private float gravity = ProjectSettings
+		.GetSetting("physics/2d/default_gravity")
+		.AsSingle();
 
 	private bool isFacingLeft = false;	
 
 	public override void _Ready()
 	{
 		KnifeSpawn = GetNode<Marker2D>("KnifeSpawn");
-		playerSprite = GetNode<Sprite2D>("PlayerSprite");
+		playerSprite = GetNode<AnimatedSprite2D>("PlayerSprite");
+		playerSprite.Play("idle");
 		knifeSpawnOffsetX = Mathf.Abs(KnifeSpawn.Position.X);
+		sfxPulo = GetNode<AudioStreamPlayer>("sfx_pulo");
+		sfxPassos = GetNode<AudioStreamPlayer>("sfx_passos");
+		sfxFaca = GetNode<AudioStreamPlayer>("sfx_faca");
 		CallDeferred(nameof(ApplySpawnPoint));
 	}
 
@@ -66,7 +73,8 @@ public partial class Player : CharacterBody2D
 		// Handle Jump.Executa pulo quando estiver no chão
 		if (Input.IsActionJustPressed("jump") && IsOnFloor())
 		{
-			    Velocity = new Vector2(Velocity.X,JumpVelocity);
+				Velocity = new Vector2(Velocity.X,JumpVelocity);
+				sfxPulo.Play();
 		}
 
 		if (direction < 0)
@@ -89,6 +97,7 @@ public partial class Player : CharacterBody2D
 		Velocity = new Vector2(direction * Speed,Velocity.Y);
 		//movimenta o personagem considerando as colisões
 		MoveAndSlide();
+		UpdateAnimation(direction);
 
 		if (Input.IsActionJustPressed("throw_knife"))
 		{
@@ -99,6 +108,41 @@ public partial class Player : CharacterBody2D
 		{
 			isDescendingPipe = false;
 			GD.Print("Jogador terminou a descida!");
+		}
+	}
+
+	private void UpdateAnimation(float direction)
+	{
+		string animName;
+
+		if (!IsOnFloor())
+		{
+			animName = "jump";
+		}
+		else if (Mathf.Abs(direction) > 0.01f)
+		{
+			animName = "walk";
+		}
+		else
+		{
+			animName = "idle";
+		}
+
+		if (playerSprite.Animation != animName || !playerSprite.IsPlaying())
+		{
+			playerSprite.Play(animName);
+		}
+
+		if (IsOnFloor() && Mathf.Abs(direction) > 0.01f)
+		{
+			if (!sfxPassos.Playing)
+			{
+				sfxPassos.Play();
+			}
+		}
+		else if (sfxPassos.Playing)
+		{
+			sfxPassos.Stop();
 		}
 	}
 
@@ -133,6 +177,7 @@ public partial class Player : CharacterBody2D
 		}
 
 		knife.SetDirection(direction);
+		sfxFaca.Play();
 
 		GD.Print("Faca lançada!");
 	}

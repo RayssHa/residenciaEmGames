@@ -3,6 +3,11 @@ using System;
 
 public partial class Knife : Area2D
 {
+    [Export]
+    public AudioStream EnemyHitSound { get; set; }
+
+    [Export]
+    public float EnemyHitVolumeDb { get; set; } = -12.0f;
     
     private float maxDistance = 150.0f;
     private float distanceTraveled = 0.0f;
@@ -50,6 +55,7 @@ public partial class Knife : Area2D
         if (body is Enemy)
         {
             GD.Print("Inimigo atingido!");
+            PlayOneShot(EnemyHitSound, EnemyHitVolumeDb);
 
             // Remover o inimigo da cena
             body.QueueFree();
@@ -63,5 +69,22 @@ public partial class Knife : Area2D
         // Se atingir outro objeto, remover somente a faca
         GD.Print("A faca atingiu: " + body.Name);
         QueueFree();
+    }
+
+    private void PlayOneShot(AudioStream stream, float volumeDb)
+    {
+        if (stream == null)
+        {
+            return;
+        }
+
+        var sfx = new AudioStreamPlayer
+        {
+            Stream = stream,
+            VolumeDb = volumeDb
+        };
+        GetTree().CurrentScene.AddChild(sfx);
+        sfx.Finished += sfx.QueueFree;
+        sfx.Play();
     }
 }

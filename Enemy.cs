@@ -2,6 +2,13 @@ using Godot;
 using System;
 using System.Collections.Generic;
 
+public enum EnemyVariant
+{
+	Inimigo1 = 1,
+	Inimigo2 = 2,
+	Inimigo3Turret = 3
+}
+
 public partial class Enemy : CharacterBody2D
 {
 	
@@ -23,6 +30,12 @@ public partial class Enemy : CharacterBody2D
 	[Export]
 	public float PatrolDistance { get; set; } = 100.0f;
 
+	[Export]
+	public EnemyVariant Variant { get; set; } = EnemyVariant.Inimigo1;
+
+	[Export]
+	public int InitialDirection { get; set; } = 1;
+
 	// Gravidade do projeto
     private float gravity = ProjectSettings
         .GetSetting("physics/2d/default_gravity")
@@ -38,10 +51,12 @@ public partial class Enemy : CharacterBody2D
 	private Label alertLabel;
 
 	private Area2D visionArea;
+	private AnimatedSprite2D enemySprite;
 
 	public override void _Ready()
     {
         startX = GlobalPosition.X;
+		direction = InitialDirection < 0 ? -1 : 1;
 
 		alertLabel = GetNode<Label>("AlertLabel");
     	alertLabel.Visible = false;
@@ -50,6 +65,8 @@ public partial class Enemy : CharacterBody2D
 		visionVisual = GetNode<Polygon2D>(
 			"VisionArea/VisionVisual"
 		);
+		enemySprite = GetNode<AnimatedSprite2D>("EnemySprite");
+		UpdateAnimation(false);
     }
 	public override void _PhysicsProcess(double delta)
 	{
@@ -58,6 +75,16 @@ public partial class Enemy : CharacterBody2D
 		if (!IsOnFloor())
 		{
 			Velocity = new Vector2(Velocity.X,Velocity.Y + gravity * (float)delta);
+		}
+
+		if (Variant == EnemyVariant.Inimigo3Turret || PatrolDistance <= 0.0f)
+		{
+			visionArea.Scale = new Vector2(direction, 1);
+			Velocity = new Vector2(0, Velocity.Y);
+			MoveAndSlide();
+			UpdateVisionVisual();
+			UpdateAnimation(false);
+			return;
 		}
 
 		// Verificar se chegou ao limite direito
@@ -82,6 +109,28 @@ public partial class Enemy : CharacterBody2D
 		if (IsOnWall())
 		{
 			direction = GetWallNormal().X > 0 ? 1 : -1;
+		}
+		UpdateAnimation(true);
+	}
+
+	private void UpdateAnimation(bool isMoving)
+	{
+		enemySprite.FlipH = direction > 0;
+
+		string animName;
+		if (Variant == EnemyVariant.Inimigo3Turret)
+		{
+			animName = "inimigo3_idle";
+		}
+		else
+		{
+			string prefix = Variant == EnemyVariant.Inimigo2 ? "inimigo2" : "inimigo1";
+			animName = isMoving ? $"{prefix}_walk" : $"{prefix}_idle";
+		}
+
+		if (enemySprite.Animation != animName || !enemySprite.IsPlaying())
+		{
+			enemySprite.Play(animName);
 		}
 	}
 	//Metodo para inimigo Detectando o player

@@ -16,6 +16,7 @@ public partial class Switch : Node2D
 
     private Laser laser1;
     private Laser laser2;
+    private AudioStreamPlayer sfxAlavanca;
 
     public override void _Ready()
     {
@@ -28,6 +29,7 @@ public partial class Switch : Node2D
         {
             laser2 = GetNodeOrNull<Laser>(Laser2Path);
         }
+        sfxAlavanca = GetNodeOrNull<AudioStreamPlayer>("sfx_alavanca");
     }
 
     public override void _Process(double delta)
@@ -48,6 +50,7 @@ public partial class Switch : Node2D
 
         laser1?.Desativar();
         laser2?.Desativar();
+        sfxAlavanca?.Play();
 
         GD.Print("Interruptor ativado!");
     }

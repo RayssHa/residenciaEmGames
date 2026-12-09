@@ -3,9 +3,97 @@
 [ext_resource type="Script" uid="uid://cyxs5jbmgsait" path="res://Player.cs" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://d0qmlbogoo8an" path="res://CameraController.cs" id="2_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://dynpwvtxx58io" path="res://Assets/Personagens/Protagonista1.png" id="2_onrkg"]
+[ext_resource type="Texture2D" uid="uid://dur6xo08p48cc" path="res://Assets/Personagens/Protagonista2.0.png" id="3_idle"]
+[ext_resource type="Texture2D" uid="uid://behh1d64p8evc" path="res://Assets/Personagens/ProtagonistaWalk.png" id="4_walk"]
+[ext_resource type="Texture2D" uid="uid://cnbkviuj2un0" path="res://Assets/Personagens/ProtagonistaPulo.png" id="5_jump"]
+[ext_resource type="AudioStream" uid="uid://c1h3prx8emy7i" path="res://Assets/Audio/pulo.ogg" id="7_1jxqw"]
+[ext_resource type="AudioStream" uid="uid://2j0i3kokesd8" path="res://Assets/Audio/passos.ogg" id="8_passos"]
+[ext_resource type="AudioStream" uid="uid://cbph5ywtw1i3i" path="res://Assets/Audio/faca arremessada.ogg" id="9_faca"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
 size = Vector2(30, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_0"]
+atlas = ExtResource("3_idle")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_1"]
+atlas = ExtResource("3_idle")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_2"]
+atlas = ExtResource("3_idle")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_3"]
+atlas = ExtResource("3_idle")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jump_0"]
+atlas = ExtResource("5_jump")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_0"]
+atlas = ExtResource("4_walk")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_1"]
+atlas = ExtResource("4_walk")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_2"]
+atlas = ExtResource("4_walk")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_player"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_3")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jump_0")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_onrkg")
+}],
+"loop": 1,
+"name": &"knife_throw",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk_2")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 9.0
+}]
 
 [node name="player" type="CharacterBody2D" unique_id=2108777862]
 collision_mask = 3
@@ -33,6 +121,21 @@ script = ExtResource("2_i3pqv")
 [node name="KnifeSpawn" type="Marker2D" parent="." unique_id=2035224163]
 position = Vector2(20, -5)
 
-[node name="PlayerSprite" type="Sprite2D" parent="." unique_id=2009591504]
+[node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=2009591504]
+texture_filter = 1
 position = Vector2(0, 8.1)
-texture = ExtResource("2_onrkg")
+sprite_frames = SubResource("SpriteFrames_player")
+animation = &"jump"
+autoplay = "idle"
+
+[node name="sfx_pulo" type="AudioStreamPlayer" parent="." unique_id=1936025703]
+stream = ExtResource("7_1jxqw")
+volume_db = -16.0
+
+[node name="sfx_passos" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_passos")
+volume_db = -16.0
+
+[node name="sfx_faca" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_faca")
+volume_db = -16.0
