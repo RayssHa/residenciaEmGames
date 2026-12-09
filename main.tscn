@@ -532,27 +532,49 @@ script = ExtResource("15_vivmo")
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+color = Color(0.10979998, 0.07200001, 0.45, 0.9254902)
 
-[node name="Titulo" type="Label" parent="Interface/MenuPrincipal" unique_id=78725929]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="PainelCentral" type="PanelContainer" parent="Interface/MenuPrincipal" unique_id=225948065]
+custom_minimum_size = Vector2(500, 420)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -190.0
+offset_right = 210.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Organizacao" type="VBoxContainer" parent="Interface/MenuPrincipal/PainelCentral" unique_id=594873754]
+layout_mode = 2
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Titulo" type="Label" parent="Interface/MenuPrincipal/PainelCentral/Organizacao" unique_id=454631904]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
 text = "Bolshevik's Destruction"
+horizontal_alignment = 1
 
-[node name="Botoes" type="VBoxContainer" parent="Interface/MenuPrincipal" unique_id=791461116]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Botoes" type="VBoxContainer" parent="Interface/MenuPrincipal/PainelCentral/Organizacao" unique_id=794304978]
+layout_mode = 2
 
-[node name="BotaoIniciar" type="Button" parent="Interface/MenuPrincipal/Botoes" unique_id=641631902]
+[node name="BotaoIniciar" type="Button" parent="Interface/MenuPrincipal/PainelCentral/Organizacao/Botoes" unique_id=980548448]
+custom_minimum_size = Vector2(180, 45)
 layout_mode = 2
 text = "INICIAR"
 
-[node name="BotaoOpcoes" type="Button" parent="Interface/MenuPrincipal/Botoes" unique_id=1884838937]
+[node name="BotaoOpcoes" type="Button" parent="Interface/MenuPrincipal/PainelCentral/Organizacao/Botoes" unique_id=304485406]
+custom_minimum_size = Vector2(180, 45)
 layout_mode = 2
 text = "OPÇÕES"
 
-[node name="BotaoSair" type="Button" parent="Interface/MenuPrincipal/Botoes" unique_id=2095272304]
+[node name="BotaoSair" type="Button" parent="Interface/MenuPrincipal/PainelCentral/Organizacao/Botoes" unique_id=302798675]
+custom_minimum_size = Vector2(180, 45)
 layout_mode = 2
 text = "SAIR"
 
