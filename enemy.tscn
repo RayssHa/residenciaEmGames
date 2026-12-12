@@ -160,8 +160,17 @@ position = Vector2(0, 12)
 polygon = PackedVector2Array(0, -10, 180, -65, 179, 23)
 
 [node name="VisionVisual" type="Polygon2D" parent="VisionArea" unique_id=610271781]
+visible = false
 z_index = -1
 color = Color(1, 1, 0.26666668, 0.49803922)
+
+[node name="WarningArea" type="Area2D" parent="VisionArea"]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="VisionArea/WarningArea"]
+position = Vector2(0, 12)
+polygon = PackedVector2Array(-30, -25, 235, -80, 235, 30, -30, 22)
 
 [node name="AlertLabel" type="Label" parent="." unique_id=966621121]
 offset_left = -40.0

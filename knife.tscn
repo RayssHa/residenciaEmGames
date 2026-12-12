@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dp8sgkxdmficj" path="res://Knife.cs" id="1_mawn3"]
 [ext_resource type="AudioStream" uid="uid://be0y0igq8gq4g" path="res://Assets/Audio/inimigo atingido.ogg" id="2_hit"]
+[ext_resource type="Texture2D" uid="uid://4tku81vvujy8" path="res://Assets/Objetos/FacaArremessada.png" id="3_knife_sprite"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
 size = Vector2(24, 6)
@@ -10,12 +11,9 @@ size = Vector2(24, 6)
 script = ExtResource("1_mawn3")
 EnemyHitSound = ExtResource("2_hit")
 
-[node name="KnifeVisual" type="ColorRect" parent="." unique_id=858681444]
-offset_left = -12.0
-offset_top = -3.0
-offset_right = 12.0
-offset_bottom = 4.0
-color = Color(0.50879997, 0.53, 0.52328664, 1)
+[node name="KnifeSprite" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("3_knife_sprite")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=665727612]
 shape = SubResource("RectangleShape2D_u5ywf")

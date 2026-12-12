@@ -19,6 +19,7 @@ public partial class Laser : Area2D
         if (body is Player)
         {
             GD.Print("Jogador tocou no laser!");
+            GameOver.Mostrar();
         }
     }
 

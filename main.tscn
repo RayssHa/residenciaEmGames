@@ -16,6 +16,9 @@
 [ext_resource type="AudioStream" uid="uid://bgup5mkfc6ocu" path="res://Assets/Audio/Musica_res_Games.ogg" id="14_w48qg"]
 [ext_resource type="PackedScene" path="res://door.tscn" id="15_door"]
 [ext_resource type="Texture2D" uid="uid://bb7hv38n4sdyq" path="res://Assets/Objetos/Porta.png" id="16_porta"]
+[ext_resource type="PackedScene" path="res://menu_principal.tscn" id="17_menu_principal"]
+[ext_resource type="PackedScene" path="res://menu_pausa.tscn" id="18_menu_pausa"]
+[ext_resource type="PackedScene" path="res://game_over.tscn" id="19_game_over"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5ywf"]
 size = Vector2(50, 80)
@@ -435,5 +438,13 @@ PromptText = "[E] Sala 2"
 
 [node name="BottomLeftDoorSpawn" type="Marker2D" parent="."]
 position = Vector2(-80, 808)
+
+[node name="Interface" type="CanvasLayer" parent="." unique_id=1145061968]
+
+[node name="MenuPrincipal" parent="Interface" instance=ExtResource("17_menu_principal")]
+
+[node name="MenuPausa" parent="Interface" instance=ExtResource("18_menu_pausa")]
+
+[node name="GameOver" parent="Interface" instance=ExtResource("19_game_over")]
 
 [connection signal="body_entered" from="Pipe/PipeArea" to="player" method="_on_pipe_area_body_entered"]

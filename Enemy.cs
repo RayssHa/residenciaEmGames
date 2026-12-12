@@ -36,6 +36,11 @@ public partial class Enemy : CharacterBody2D
 	[Export]
 	public int InitialDirection { get; set; } = 1;
 
+	[Export]
+	public bool GameOverAoDetectar { get; set; } = true;
+
+	private bool disparouGameOver = false;
+
 	// Gravidade do projeto
     private float gravity = ProjectSettings
         .GetSetting("physics/2d/default_gravity")
@@ -51,6 +56,8 @@ public partial class Enemy : CharacterBody2D
 	private Label alertLabel;
 
 	private Area2D visionArea;
+	private Area2D warningArea;
+	private Player trackedAlertPlayer;
 	private AnimatedSprite2D enemySprite;
 
 	public override void _Ready()
@@ -65,9 +72,27 @@ public partial class Enemy : CharacterBody2D
 		visionVisual = GetNode<Polygon2D>(
 			"VisionArea/VisionVisual"
 		);
+		visionVisual.Visible = false;
+
+		warningArea = GetNodeOrNull<Area2D>("VisionArea/WarningArea");
+		if (warningArea != null)
+		{
+			warningArea.BodyEntered += OnWarningAreaBodyEntered;
+			warningArea.BodyExited += OnWarningAreaBodyExited;
+		}
+
 		enemySprite = GetNode<AnimatedSprite2D>("EnemySprite");
 		UpdateAnimation(false);
     }
+
+	public override void _ExitTree()
+	{
+		if (trackedAlertPlayer != null && IsInstanceValid(trackedAlertPlayer))
+		{
+			trackedAlertPlayer.SetAlertFromEnemy(GetInstanceId(), false);
+		}
+		trackedAlertPlayer = null;
+	}
 	public override void _PhysicsProcess(double delta)
 	{
 		
@@ -82,7 +107,10 @@ public partial class Enemy : CharacterBody2D
 			visionArea.Scale = new Vector2(direction, 1);
 			Velocity = new Vector2(0, Velocity.Y);
 			MoveAndSlide();
-			UpdateVisionVisual();
+			if (visionVisual.Visible)
+			{
+				UpdateVisionVisual();
+			}
 			UpdateAnimation(false);
 			return;
 		}
@@ -105,7 +133,10 @@ public partial class Enemy : CharacterBody2D
         Velocity = new Vector2(direction * Speed,Velocity.Y);
 		
 		MoveAndSlide();
-		UpdateVisionVisual();
+		if (visionVisual.Visible)
+		{
+			UpdateVisionVisual();
+		}
 		if (IsOnWall())
 		{
 			direction = GetWallNormal().X > 0 ? 1 : -1;
@@ -140,6 +171,18 @@ public partial class Enemy : CharacterBody2D
 		{
 			GD.Print("Jogador detectado!");
 			alertLabel.Visible = true;
+
+			if (GameOverAoDetectar && !disparouGameOver)
+			{
+				disparouGameOver = true;
+				GetTree().CreateTimer(0.35).Timeout += () =>
+				{
+					if (IsInstanceValid(this))
+					{
+						GameOver.Mostrar();
+					}
+				};
+			}
 		}
 	}
 
@@ -152,6 +195,27 @@ public partial class Enemy : CharacterBody2D
 
         alertLabel.Visible = false;
     }
+	}
+
+	private void OnWarningAreaBodyEntered(Node2D body)
+	{
+		if (body is Player player)
+		{
+			trackedAlertPlayer = player;
+			player.SetAlertFromEnemy(GetInstanceId(), true);
+		}
+	}
+
+	private void OnWarningAreaBodyExited(Node2D body)
+	{
+		if (body is Player player)
+		{
+			player.SetAlertFromEnemy(GetInstanceId(), false);
+			if (trackedAlertPlayer == player)
+			{
+				trackedAlertPlayer = null;
+			}
+		}
 	}
 
 	private void UpdateVisionVisual()

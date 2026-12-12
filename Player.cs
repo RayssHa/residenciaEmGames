@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 
 public partial class Player : CharacterBody2D
 {
@@ -11,6 +12,11 @@ public partial class Player : CharacterBody2D
 	private AudioStreamPlayer sfxPulo;
 	private AudioStreamPlayer sfxPassos;
 	private AudioStreamPlayer sfxFaca;
+	private Sprite2D alertIcon;
+	private float alertIconBaseY;
+	private readonly HashSet<ulong> alertSources = new HashSet<ulong>();
+	private float throwAnimTimer = 0.0f;
+	private const float ThrowAnimDuration = 0.18f;
 
 	//velocidade horizontal
 	public const float Speed = 300.0f;
@@ -36,7 +42,30 @@ public partial class Player : CharacterBody2D
 		sfxPulo = GetNode<AudioStreamPlayer>("sfx_pulo");
 		sfxPassos = GetNode<AudioStreamPlayer>("sfx_passos");
 		sfxFaca = GetNode<AudioStreamPlayer>("sfx_faca");
+		alertIcon = GetNodeOrNull<Sprite2D>("AlertIcon");
+		if (alertIcon != null)
+		{
+			alertIconBaseY = alertIcon.Position.Y;
+			alertIcon.Visible = false;
+		}
 		CallDeferred(nameof(ApplySpawnPoint));
+	}
+
+	public void SetAlertFromEnemy(ulong enemyId, bool active)
+	{
+		if (active)
+		{
+			alertSources.Add(enemyId);
+		}
+		else
+		{
+			alertSources.Remove(enemyId);
+		}
+
+		if (alertIcon != null)
+		{
+			alertIcon.Visible = alertSources.Count > 0;
+		}
 	}
 
 	private void ApplySpawnPoint()
@@ -57,6 +86,19 @@ public partial class Player : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		if (throwAnimTimer > 0.0f)
+		{
+			throwAnimTimer -= (float)delta;
+		}
+
+		if (alertIcon != null && alertIcon.Visible)
+		{
+			alertIcon.Position = new Vector2(
+				alertIcon.Position.X,
+				alertIconBaseY + Mathf.Sin(Time.GetTicksMsec() * 0.012f) * 2.5f
+			);
+		}
+
 		float direction = Input.GetAxis("move_left", "move_right");
 
 		if(isDescendingPipe){
@@ -115,7 +157,11 @@ public partial class Player : CharacterBody2D
 	{
 		string animName;
 
-		if (!IsOnFloor())
+		if (throwAnimTimer > 0.0f)
+		{
+			animName = "knife_throw";
+		}
+		else if (!IsOnFloor())
 		{
 			animName = "jump";
 		}
@@ -178,6 +224,8 @@ public partial class Player : CharacterBody2D
 
 		knife.SetDirection(direction);
 		sfxFaca.Play();
+		throwAnimTimer = ThrowAnimDuration;
+		playerSprite.Play("knife_throw");
 
 		GD.Print("Faca lançada!");
 	}

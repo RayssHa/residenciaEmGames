@@ -8,6 +8,14 @@ public partial class Knife : Area2D
 
     [Export]
     public float EnemyHitVolumeDb { get; set; } = -12.0f;
+
+    [Export]
+    public bool GirarNoAr { get; set; } = true;
+
+    [Export]
+    public float VelocidadeGiro { get; set; } = 18.0f;
+
+    private Sprite2D knifeSprite;
     
     private float maxDistance = 150.0f;
     private float distanceTraveled = 0.0f;
@@ -18,11 +26,21 @@ public partial class Knife : Area2D
     // Direção do lançamento
     private Vector2 direction = Vector2.Right;
 
+    public override void _Ready()
+    {
+        knifeSprite = GetNodeOrNull<Sprite2D>("KnifeSprite");
+    }
+
     public override void _PhysicsProcess(double delta)
     {
         float movement = speed * (float)delta;
 
         Position += direction * movement;
+
+        if (GirarNoAr && knifeSprite != null)
+        {
+            knifeSprite.Rotation += VelocidadeGiro * (float)delta;
+        }
 
         distanceTraveled += movement;
 
