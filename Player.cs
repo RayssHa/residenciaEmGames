@@ -11,6 +11,8 @@ public partial class Player : CharacterBody2D
 	private AudioStreamPlayer sfxPulo;
 	private AudioStreamPlayer sfxPassos;
 	private AudioStreamPlayer sfxFaca;
+	private float throwAnimTimer = 0.0f;
+	private const float ThrowAnimDuration = 0.22f;
 
 	//velocidade horizontal
 	public const float Speed = 300.0f;
@@ -57,6 +59,11 @@ public partial class Player : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		if (throwAnimTimer > 0.0f)
+		{
+			throwAnimTimer -= (float)delta;
+		}
+
 		float direction = Input.GetAxis("move_left", "move_right");
 
 		if(isDescendingPipe){
@@ -113,24 +120,27 @@ public partial class Player : CharacterBody2D
 
 	private void UpdateAnimation(float direction)
 	{
-		string animName;
+		if (throwAnimTimer <= 0.0f)
+		{
+			string animName;
 
-		if (!IsOnFloor())
-		{
-			animName = "jump";
-		}
-		else if (Mathf.Abs(direction) > 0.01f)
-		{
-			animName = "walk";
-		}
-		else
-		{
-			animName = "idle";
-		}
+			if (!IsOnFloor())
+			{
+				animName = "jump";
+			}
+			else if (Mathf.Abs(direction) > 0.01f)
+			{
+				animName = "walk";
+			}
+			else
+			{
+				animName = "idle";
+			}
 
-		if (playerSprite.Animation != animName || !playerSprite.IsPlaying())
-		{
-			playerSprite.Play(animName);
+			if (playerSprite.Animation != animName || !playerSprite.IsPlaying())
+			{
+				playerSprite.Play(animName);
+			}
 		}
 
 		if (IsOnFloor() && Mathf.Abs(direction) > 0.01f)
@@ -178,6 +188,9 @@ public partial class Player : CharacterBody2D
 
 		knife.SetDirection(direction);
 		sfxFaca.Play();
+		throwAnimTimer = ThrowAnimDuration;
+		playerSprite.Stop();
+		playerSprite.Play("throw");
 
 		GD.Print("Faca lançada!");
 	}
